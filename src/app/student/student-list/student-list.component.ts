@@ -42,7 +42,6 @@ export class StudentListComponent implements OnInit {
      zipcode: 0
   }
 
-
   constructor(private studentService: StudentService, private router: Router){}
 
   ngOnInit(): void {
@@ -152,18 +151,7 @@ export class StudentListComponent implements OnInit {
 
       this.actualSort = this.setSort(sort);
       this.studentSpecParams.sort = this.actualSort;
-      this.studentService.getStudentByFilter(this.studentSpecParams.name,this.studentSpecParams.email,this.studentSpecParams.zipcode,this.studentSpecParams.sort,this.studentSpecParams.pageSize,this.studentSpecParams.pageNumber).subscribe((data: Student[]) => {
-          this.students = data;
-          this.list = new Array(Math.ceil(this.studentsCount/this.studentSpecParams.pageSize))
-          console.log(this.list);
-          this.loading = false;
-        },
-        error => {
-          this.error = 'An error has occurred. Please try again later.';
-          console.log(error.message);
-          this.loading = false;
-        }
-      );
+      this.getStudentsByFilter();
     }
     this.previousSort = this.actualSort;
   }
@@ -177,18 +165,7 @@ export class StudentListComponent implements OnInit {
   {
     this.studentSpecParams.pageNumber = pageNumber;
     this.studentSpecParams.sort = this.actualSort;
-    this.studentService.getStudentByFilter(this.studentSpecParams.name,this.studentSpecParams.email,this.studentSpecParams.zipcode,this.studentSpecParams.sort,this.studentSpecParams.pageSize,this.studentSpecParams.pageNumber).subscribe((data: Student[]) => {
-          this.students = data;
-          this.list = new Array(Math.ceil(this.studentsCount/this.studentSpecParams.pageSize))
-          console.log(this.list);
-          this.loading = false;
-        },
-        error => {
-          this.error = 'An error has occurred. Please try again later.';
-          console.log(error.message);
-          this.loading = false;
-        }
-    );
+    this.getStudentsByFilter();
   }
 
   getPrevPage()
@@ -200,18 +177,7 @@ export class StudentListComponent implements OnInit {
 
     this.studentSpecParams.pageNumber -= 1;
     this.studentSpecParams.sort = this.actualSort;
-    this.studentService.getStudentByFilter(this.studentSpecParams.name,this.studentSpecParams.email,this.studentSpecParams.zipcode,this.studentSpecParams.sort,this.studentSpecParams.pageSize,this.studentSpecParams.pageNumber).subscribe((data: Student[]) => {
-          this.students = data;
-          this.list = new Array(Math.ceil(this.studentsCount/this.studentSpecParams.pageSize))
-          console.log(this.list);
-          this.loading = false;
-        },
-        error => {
-          this.error = 'An error has occurred. Please try again later.';
-          console.log(error.message);
-          this.loading = false;
-        }
-    );
+    this.getStudentsByFilter();
   }
 
   getNextPage()
@@ -223,6 +189,11 @@ export class StudentListComponent implements OnInit {
     
     this.studentSpecParams.pageNumber += 1;
     this.studentSpecParams.sort = this.actualSort;
+    this.getStudentsByFilter();
+  }
+
+  getStudentsByFilter()
+  {
     this.studentService.getStudentByFilter(this.studentSpecParams.name,this.studentSpecParams.email,this.studentSpecParams.zipcode,this.studentSpecParams.sort,this.studentSpecParams.pageSize,this.studentSpecParams.pageNumber).subscribe((data: Student[]) => {
           this.students = data;
           this.list = new Array(Math.ceil(this.studentsCount/this.studentSpecParams.pageSize))
@@ -236,5 +207,5 @@ export class StudentListComponent implements OnInit {
         }
     );
   }
-
+  
 }
