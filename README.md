@@ -2,7 +2,8 @@
 
 Demo movie :
 ------------
-![SchoolAdministration](https://github.com/user-attachments/assets/32a8dadb-1497-462f-84b6-0cd697451253)
+https://github.com/user-attachments/assets/b0b4ff84-01aa-4958-befa-0236a9bbfebd
+
 
 
 CLI-Version :
