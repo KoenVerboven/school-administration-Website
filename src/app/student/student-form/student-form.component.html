@@ -49,25 +49,25 @@
                <label class="form-label" style="float:right">LastName * & Firstname *</label>
             </div>
             <div class="col-4">
-               <input required maxlength="30" #lastName="ngModel" [disabled]=disableControls class="form-control" type="text" name="lastName"  [(ngModel)]="student.lastName" />
+               <input required maxlength="40" #lastName="ngModel" [disabled]=disableControls class="form-control" type="text" name="lastName"  [(ngModel)]="student.lastName" />
                @if((lastName.invalid &&(lastName.touched || lastName.dirty)) && lastName.errors?.['required'])
                {
                   <div class="text-danger">Last Name is required</div>
                }
-               @if((firstName.invalid &&(firstName.touched || firstName.dirty)) && firstName.errors?.['maxlength'])
+               @if((lastName.invalid &&(lastName.touched || lastName.dirty)) && lastName.errors?.['maxlength'])
                {
-                  <div class="text-danger">First Name cannot be longer than 30 characters</div>
+                  <div class="text-danger">Last Name cannot be longer than 40 characters</div>
                }
             </div>
             <div class="col-4">
-               <input required maxlength="30" #firstName="ngModel" [disabled]=disableControls class="form-control"   type="text" name="firstName"  [(ngModel)]="student.firstName" />
+               <input required maxlength="40" #firstName="ngModel" [disabled]=disableControls class="form-control"   type="text" name="firstName"  [(ngModel)]="student.firstName" />
                @if((firstName.invalid &&(firstName.touched || firstName.dirty)) && firstName.errors?.['required'])
                {
                   <div class="text-danger">First Name is required</div>
                }
                @if((firstName.invalid &&(firstName.touched || firstName.dirty)) && firstName.errors?.['maxlength'])
                {
-                  <div class="text-danger">First Name cannot be longer than 30 characters</div>
+                  <div class="text-danger">First Name cannot be longer than 40 characters</div>
                }
             </div>
          </div>

@@ -1,0 +1,70 @@
+.categorylink {
+    background-color: #a3cce7;
+    cursor: pointer;
+    transition: 0.5s;
+    padding: 5px;
+    border-bottom: 2px solid rgb(201, 247, 237);
+    height: 35px;
+    width: 100%;
+}
+.sidebar {
+    position: fixed;
+    left: 0;
+    top: 10;
+    height: 100vh;
+    transition: 0.3s;
+    width:216px;
+    color: #0f0f0f;
+    border-right: 1px solid rgb(186, 196, 194);
+    
+    .title {
+      font-size: 14px;
+      font-weight: 500;
+      color: rgb(26, 25, 25);
+      margin-left: 10px;
+    }
+  
+    .content {
+      .link {
+        .content {
+          display: flex;
+          align-items: left;
+          justify-content: left;
+          padding: 5px;
+          margin-left: 3px;
+          margin-right: 2px;
+          margin-top: 1px;
+          margin-bottom: 1px;
+          border-left:#fbfbff 6px solid;
+          cursor: pointer;
+          transition: 0.5s;
+          height: 35px;
+          &:hover {
+            background:rgb(253, 253, 253);
+            .title {
+              color: rgb(69, 71, 172);
+            }
+            .icon {
+              color:  rgb(69, 71, 172);
+            }
+            svg {
+              fill: rgb(124, 172, 69);
+            }
+            border-left: rgb(244, 245, 243);
+          }
+           &.active {
+            background:  rgb(246, 246, 247);
+            .title {
+              color:  rgb(69, 71, 172);
+            }
+            .icon {
+              color: rgb(69, 71, 172);
+            }
+            border-left: 4px solid rgb(6, 76, 133);
+          }
+           
+        }
+      }
+    }
+  }
+  

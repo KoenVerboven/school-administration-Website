@@ -12,7 +12,7 @@
     </div>
     @if(isAuthenticated)
     {
-      <app-sidebar userRole={{userRole}} [isExpanded]="sidebarExpanded" (toggleSidebar)="sidebarExpanded = !sidebarExpanded"></app-sidebar>
+      <app-sidebar></app-sidebar>
     }
     <div class="content" style="padding-left: 10px;padding-right: 15px;" [ngClass]="{ 'sidebarExpanded': isAuthenticated && sidebarExpanded }">
        <router-outlet style="padding-left: 20px;"></router-outlet>
